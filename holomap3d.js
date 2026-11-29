@@ -26,7 +26,7 @@ function boot(){
  let palette=colors();
  function mode(){const active=loading?.state!=='failed'&&UI.holoRenderer({webgl:!!renderer,lost,failed})==='3d';host.hidden=!active;view.classList.toggle('is-3d',active);if(UI.syncBack)UI.syncBack();return active;}
  function stop(){cancelAnimationFrame(raf);clearTimeout(wakeTimer);raf=0;last=0;}
- function awake(){if(!raf&&!lost&&!failed&&!document.hidden&&!panel.hidden&&visible)raf=requestAnimationFrame(draw);}
+ function awake(){if(!raf&&!lost&&!failed&&!document.hidden&&!panel.hidden&&(visible||loading?.state==='loading'))raf=requestAnimationFrame(draw);}
  function interact(){idleUntil=performance.now()+4000;awake();}
  host.addEventListener('focusin',interact);
  document.addEventListener('pointerdown',interact,{passive:true});
@@ -114,7 +114,7 @@ function boot(){
   for(const z of description.zones){const zone=mesh(new THREE.CircleGeometry(1,64),material(palette[z.c]||palette.cyan,.12));zone.rotation.x=-Math.PI/2;zone.scale.set(z.rx,z.rz,1);zone.position.set(z.center[0],-.06,z.center[1]);if(z.on){objects.get(z.on).group.add(zone);zone.position.set(0,-.03,0)}}
   for(const l of description.legs){const a=objects.get(l.from).group.position.clone(),b=objects.get(l.to).group.position.clone();a.y=b.y=.03;const line=new THREE.Line(own(new THREE.BufferGeometry().setFromPoints([a,b])),own(new THREE.LineDashedMaterial({color:l.plan?palette.muted:palette.lime,dashSize:.08,gapSize:.06})));line.computeLineDistances();scene.add(line)}
   for(const z of description.zones.filter(z=>z.label)){const tag=document.createElement('span');tag.className='holo3d-zone-label';tag.textContent=z.label;labels.append(tag);z.tag=tag;}
-  if(description.star){const star=mesh(new THREE.SphereGeometry(.12,16,12),material(palette.cyan));star.position.fromArray(description.star.pos);ring(.3,palette.cyan,star);}
+  if(description.star){const r=description.star.visualRadius||.12,star=mesh(new THREE.SphereGeometry(r,24,16),material(palette.cyan));star.position.fromArray(description.star.pos);ring(r*1.55,palette.cyan,star);if(description.star.visualRadius){ring(r*2.1,palette.cyan,star);for(const orbit of description.star.systemRings||[])ring(orbit,palette.line,star);const halo=mesh(new THREE.SphereGeometry(r*1.35,24,16),material(palette.cyan,.12),star);halo.renderOrder=1;}}
   document.querySelector('.holo-key').classList.toggle('city-key',!!description.city);
   if(description.city){const key=document.querySelector('.holo-key');key.innerHTML='<li>SCHEMATIC BUILDINGS / STREETS</li><li>CIVIC · CYAN</li><li>INDUSTRY · LIME</li><li>OUTSKIRTS · RUST</li><li>SELECT A POI FOR ITS RECORD</li>';}
   reset();mark('loc',selected);crumbs();mode();awake();
@@ -132,7 +132,7 @@ function boot(){
   const direction=N.direction(frame,fid),inward=direction==='in';
   const target=inward?(objects.get(N.canonical(fid))?.group.position.clone()||controls.target.clone()):controls.target.clone();
   flight={start:performance.now(),from:camera.position.clone(),to:target.clone().add(camera.position.clone().sub(controls.target).multiplyScalar(inward?.35:2)),fid,direction};awake();}
- function draw(now){raf=0;if(!mode()||document.hidden||panel.hidden||!visible)return;
+ function draw(now){raf=0;if(!mode()||document.hidden||panel.hidden||(!visible&&loading?.state!=='loading'))return;
   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;const moving=!rm.matches&&!paused&&!held&&now>idleUntil;
   if(moving)phase+=dt;
   for(const o of objects.values()){const b=o.b;if(b.orbit){const p=objects.get(b.orbit.parent).group.position,a=b.orbit.phase+phase*2*Math.PI/b.orbit.period;o.group.position.set(p.x+Math.cos(a)*b.orbit.radius,b.pos[1],p.z+Math.sin(a)*b.orbit.radius)}if(o.hull&&b.id==='rio')o.hull.quaternion.setFromAxisAngle(new THREE.Vector3(0,1,0),N.rioHeading(b.orbit.phase+phase*2*Math.PI/b.orbit.period));if(o.spin)o.spin.rotation.y=phase*(b.spin||.015);if(b.surface){const globe=objects.get(b.surface);o.group.position.fromArray(b.pos).applyQuaternion(globe.spin.quaternion).add(globe.group.position);}if(o.card)o.card.quaternion.copy(camera.quaternion);}

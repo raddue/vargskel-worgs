@@ -13,11 +13,12 @@ jobs:
         with:
           node-version: 22
       - run: node check-all.cjs && node tools/render.cjs --selftest
+      - run: node tools/release-build.test.cjs && node tools/release-build.cjs _site
       # Upload before the job boundary so deploy does not race artifact discovery.
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          path: .
+          path: _site
   deploy:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

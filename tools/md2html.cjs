@@ -17,7 +17,7 @@ function table(rows) {
   const head = cells[0], body = cells.slice(2);           // row 1 is the |---| separator
   const kv = head.every(c => !c);                          // empty header -> key/value plate
   const cls = kv ? "operation-table" : "threads-table";
-  let h = `<div class="tbl"><table class="${cls}">`;
+  let h = `<div class="tbl" tabindex="0" role="region" aria-label="Scrollable guide table"><table class="${cls}">`;
   if (!kv) h += "<thead><tr>" + head.map(c => `<th>${inl(c)}</th>`).join("") + "</tr></thead>";
   h += "<tbody>" + body.map(r =>
     "<tr>" + r.map((c, i) => (kv && i === 0 ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`)).join("") + "</tr>"
@@ -181,7 +181,7 @@ function glossary(toc) {
   const id = slug("Glossary");
   toc.push([id, "Glossary", 0]);
   return `<details class="gsec" id="${id}"><summary><h2>Glossary</h2><span class="gcaret"></span></summary>` +
-    `<div class="tbl"><table class="operation-table"><tbody>` +
+    `<div class="tbl" tabindex="0" role="region" aria-label="Scrollable guide table"><table class="operation-table"><tbody>` +
     Object.entries(TERMS).map(([t, d]) => `<tr><th>${esc(t)}</th><td>${esc(d)}</td></tr>`).join("") +
     `</tbody></table></div></details>`;
 }
@@ -322,6 +322,7 @@ function render() {
 .guide pre{background:var(--holo-bg);border:1px solid var(--line);padding:14px;overflow-x:auto;margin:0 0 16px}
 .guide pre code{border:0;background:none;padding:0;color:var(--text-soft);font-size:13px;line-height:1.6}
 .guide .tbl{overflow-x:auto;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);padding:15px}
+@media(max-width:620px){.shell .nav a {min-height:44px;display:inline-flex;align-items:center}}
 .guide blockquote.report{margin:0 0 18px;font:14px/1.65 var(--sans)}
 .guide hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .guide details.gsec{border-top:1px solid var(--line);padding:0}

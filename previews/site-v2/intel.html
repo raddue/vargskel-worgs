@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="previews/site-v2/hangar-site.css">
+<link rel="stylesheet" href="previews/site-v2/intel-overview.css">
   <script src="offline.js"></script>
 </head>
 <body>
@@ -33,18 +34,16 @@
 
   </header>
   <main>
-    <section class="hero"><div class="hero-copy"><div class="eyebrow">UNIT DOSSIER / VW-01</div><h1>Intelligence</h1><p>Holomap, faction ledger, and personnel files for the Cressidium contract.</p></div><div class="hero-art"><div class="plate plate-raw"><img class="hero-mech-img" src="assets/unit-patch.webp" fetchpriority="high" alt="Vargskel Worgs unit patch"></div></div></section>
-    <div class="pagebar">
-      <div class="tabs" role="tablist" aria-label="Intelligence sections">
-        <a class="tab" role="tab" id="tl-map" aria-controls="tab-map" aria-selected="true" href="#map" data-tab="map">MAP</a>
-        <a class="tab" role="tab" id="tl-relations" aria-controls="tab-relations" aria-selected="false" href="#relations" data-tab="relations">RELATIONS</a>
-        <a class="tab" role="tab" id="tl-personnel" aria-controls="tab-personnel" aria-selected="false" href="#personnel" data-tab="personnel">PERSONNEL</a>
-      </div>
-      <p class="tab-hint">Sector and theater holomap of the Cressidium contract. Tap a site to read its file.</p>
-    </div>
-    <section class="tabpanel" id="tab-map" role="tabpanel" aria-labelledby="tl-map"><div id="readout"></div><div class="maphead"><nav class="crumbs" id="holo-crumbs" aria-label="Frame breadcrumb"></nav><div id="holo-locator"></div></div><section id="holomap"></section></section>
-    <section class="tabpanel" id="tab-relations" role="tabpanel" aria-labelledby="tl-relations" hidden><div class="section-head"><h2>FACTION LEDGER</h2><span>RELATIONS</span></div><div class="card"><div class="card-pad" id="faction-list"></div></div></section>
-    <section class="tabpanel" id="tab-personnel" role="tabpanel" aria-labelledby="tl-personnel" hidden><div class="section-head"><h2>NOTABLE PERSONNEL</h2><span>PERSONNEL</span></div><div class="people" id="people-list"></div></section>
+    <div class="intel-intro"><div><div class="eyebrow">CRESSIDIUM CONTRACT / CREW ACCESS</div><h1>Intelligence</h1></div><span class="intel-live">● FIELD ARCHIVE / ACTIVE</span></div>
+    <nav class="tabs intel-nav" aria-label="Intelligence sections">
+      <a class="tab" id="tl-map" href="#map" data-tab="map">01 / HOLOMAP</a>
+      <a class="tab" id="tl-relations" href="#relations" data-tab="relations">02 / FACTIONS</a>
+      <a class="tab" id="tl-personnel" href="#personnel" data-tab="personnel">03 / PERSONNEL</a>
+    </nav>
+    <section class="intel-section intel-map" id="tab-map" tabindex="-1" aria-label="Holomap"><div class="intel-kicker">01 / THEATER VIEW <span>SELECT A LOCATION TO EXPLORE</span></div><div class="maphead"><nav class="crumbs" id="holo-crumbs" aria-label="Frame breadcrumb"></nav><div id="holo-locator"></div></div><section id="holomap"></section></section>
+    <section class="intel-section intel-briefing" aria-labelledby="briefing-title"><div class="intel-kicker">02 / FIELD BRIEFING <span>CURRENT INTELLIGENCE</span></div><h2 id="briefing-title">The situation</h2><div class="intel-situation"><div><span class="intel-label">CURRENT OBJECTIVE</span><h3>Mission status</h3><p id="intel-objective"></p></div><div><span class="intel-label">THEATER</span><p>Nov Elysia · Cressidium</p></div></div></section>
+    <section class="intel-section" id="tab-relations" tabindex="-1"><div class="intel-kicker">03 / FACTION INTELLIGENCE <span>RELATIONS</span></div><div class="section-head"><h2>FACTION LEDGER</h2><span>RELATIONS</span></div><div class="card"><div class="card-pad" id="faction-list"></div></div></section>
+    <section class="intel-section" id="tab-personnel" tabindex="-1"><div class="intel-kicker">04 / CONTACTS <span>PERSONNEL</span></div><div class="section-head"><h2>NOTABLE PERSONNEL</h2><span>PERSONNEL</span></div><div class="people" id="people-list"></div></section>
   </main>
   <footer class="footer"><span>VARGSKEL WORGS / INTELLIGENCE</span></footer>
 </div>
@@ -52,6 +51,7 @@
 <script src="detail.js"></script>
 <script src="archive.js"></script>
 <script src="holomap-view.js"></script>
+<script src="previews/site-v2/star-view.js"></script>
 <script>
 window.holoEntryHash=location.hash;
 // Shared map writes hash-only URLs; resolve them against this page instead of <base>.
@@ -70,21 +70,18 @@ const NO_SEL=`<div class="tag">SELECT A TARGET</div><h3 class="mission-title">NO
 
 document.getElementById("holomap").innerHTML=`<div class="section-head"><h2 id="route-heading">SECTOR HOLOMAP</h2><span id="holo-sub">CRESSIDIUM SYSTEM</span></div><div class="columns holo-split"><div class="primary"><div class="card patrol"><div class="holo"><div class="holo-view"><svg class="holo-svg" viewBox="0 0 1000 480" role="group" aria-label="Sector holomap. Select a location for unit-level details."><defs><pattern id="hg" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="var(--line)" stroke-width=".6"/></pattern><linearGradient id="hs"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".22"/><stop offset="1" stop-color="var(--cyan)" stop-opacity="0"/></linearGradient></defs><g class="layer" id="holo-far"><rect x="-60" y="-40" width="1120" height="560" fill="url(#hg)"/><g class="sweep"><path d="M500 240L1100 222V258Z" fill="url(#hs)"/></g></g><g id="holo-world"></g><text class="zl" x="14" y="470" id="holo-grid">SECTOR GRID · 50 U</text></svg><div id="holo-loading-status" role="status" aria-live="polite" hidden>LOADING HOLOMAP…</div><div class="holo3d" id="holo3d" hidden></div><button class="holo-back" id="holo-back" type="button">RESET VIEW</button></div></div></div><ul class="holo-key" tabindex="0" aria-label="Map key"></ul></div><aside class="aside" id="holo-detail"><div class="holo-detail" id="record-detail" tabindex="-1" aria-live="polite">${NO_SEL}</div></aside></div>`;
 window.holoLoading?.begin();
-document.getElementById("readout").innerHTML=UI.situation().html;
 document.getElementById("people-list").innerHTML=UI.personnelList();
+document.getElementById("intel-objective").textContent=CAMPAIGN.ops[0]?.outcome||'No current objective recorded.';
 UI.fitLevel();
-/* The console tabs. Map is the page's first read, so it starts selected; the map keeps its own
-   pinch and pointer handling either way. Touch or mouse only; no keyboard tab-strip in scope. */
+/* Section links retain the existing shareable hashes while all sections remain visible. */
 let currentLoc="";   /* the ground the pane is about, so a tab round trip puts it back in the URL */
 const tabs=[...document.querySelectorAll(".tab")];
-const pickTab=(n,push)=>{tabs.forEach(t=>{const on=t.dataset.tab===n;t.setAttribute("aria-selected",on?"true":"false");const p=document.getElementById("tab-"+t.dataset.tab);if(p)p.hidden=!on});const was=tabFromHash(),unresolved=!!locRaw()&&!L[locFromHash()]; /* URL names a ground we could not resolve: leave it as typed */
+const pickTab=(n,push)=>{tabs.forEach(t=>{if(t.dataset.tab===n)t.setAttribute("aria-current","location");else t.removeAttribute("aria-current")});const was=tabFromHash(),unresolved=!!locRaw()&&!L[locFromHash()]; /* URL names a ground we could not resolve: leave it as typed */
 if(n==="map"){if(!unresolved)setHash("map",currentLoc,!!push&&was!==n)}else if(was!==n)setHash(n,"",push)};   /* a chip that reveals MAP moves the URL with it, or a reload hides it again */
-/* archive.js calls this when a record opens, so its pane is not left in a hidden panel. */
+/* Records opened from the briefing render in the map detail pane. */
 UI.pickTab=pickTab;
-/* The tab anchors carry a bare #map/#relations/#personnel href, and that default navigation
- would follow our own write and override it with a bare #map, dropping the selected ground.
- pickTab writes the URL itself (push on a tab change), so the anchor action is stopped. */
-document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;e.preventDefault();pickTab(t.dataset.tab,true)});
+/* Keep map selections in the URL when navigating between sections. */
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;e.preventDefault();pickTab(t.dataset.tab,true);document.getElementById("tab-"+t.dataset.tab).focus()});
 const box=document.querySelector("#holomap"),svg=box.querySelector("svg"),far=svg.querySelector("#holo-far"),rm=matchMedia("(prefers-reduced-motion: reduce)"),world=svg.querySelector("#holo-world"),Z=2.6;
 /* Centre the node where the frame actually placed it (data-x/data-y are placed frame coordinates,
    not record coordinates: a descended frame recentres its subject). The far grid stays at 1x, so the
@@ -137,7 +134,7 @@ const locRaw=()=>hashOf().indexOf("map/")===0?hashOf().slice(4):"";   /* ground 
 const locFromHash=()=>{const r=locRaw();if(!r)return "";try{return decodeURIComponent(r)}catch(e){return ""}};   /* a malformed %-escape is not a crash path */
 const setHash=(n,id,push)=>{try{const u="#"+n+(n==="map"&&id?"/"+encodeURIComponent(id):"");if(u!==location.hash){const h=push?history.pushState:history.replaceState;h.call(history,null,"",u)}}catch(e){}};   /* a tab click pushes, a selection replaces */
 /* A ground the crew picks is shareable, so the pick is recorded before archive.js renders it. */
-document.addEventListener("click",e=>{const t=e.target.closest("[data-loc]");if(t&&!e.target.closest("a")){currentLoc=t.dataset.loc;setHash("map",currentLoc)}else if(e.target.closest("[data-person],[data-mech],[data-pilot]")){currentLoc="";setHash("map","")}},true);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-loc]");if(t&&!e.target.closest("a")){currentLoc=t.dataset.loc;setHash("map",currentLoc)}else if(e.target.closest("[data-person],[data-mech],[data-pilot]")){currentLoc="";setHash("map","");document.getElementById("tab-map").scrollIntoView()}},true);
 const resetPane=()=>{const d=document.getElementById("record-detail");if(d)d.innerHTML=NO_SEL};
 let selected=false,shownLoc="";   /* the ground already on screen: Back re-renders a hash the pane has drawn */
 const render=()=>{const raw=locRaw(),id=locFromHash(),loc=id&&L[id]?id:"";
@@ -152,6 +149,7 @@ const render=()=>{const raw=locRaw(),id=locFromHash(),loc=id&&L[id]?id:"";
  syncBack()};
 window.addEventListener("hashchange",render);
 render();
+if(tabFromHash()!=="map")document.getElementById("tab-"+tabFromHash()).scrollIntoView();
 })();
 </script>
 <script src="previews/site-v2/preview-links.js"></script><script src="previews/site-v2/preview-cache.js"></script>

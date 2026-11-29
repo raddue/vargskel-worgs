@@ -44,14 +44,14 @@ window.CAMPAIGN = {
     { level: "SYSTEM",  id: "harrow", name: "HARROW'S GATE", kind: "STATION", parent: "tarn", x: 78, y: 38, visited: false, img: "assets/harrow.png",
       notes: "Customs station that holds the Tarn approach." },
 
-    { level: "THEATER", id: "elysia",   name: "NOV ELYSIA", kind: "CITY", frame: "cressidium", pinBearing: 100, x: 38, y: 44, visited: false, faction: "vestan", img: "assets/elysia.png",
+    { level: "THEATER", id: "elysia",   name: "NOV ELYSIA", kind: "CITY", frame: "cressidium", pinBearing: 100, x: 38, y: 44, visited: true, faction: "vestan", img: "assets/elysia.png",
       notes: "Under siege: VSAF hold the approaches to Nov Elysia's central district and are conducting siege operations against the city." },
     { level: "THEATER", id: "district", name: "CENTRAL DISTRICT", kind: "DISTRICT", parent: "elysia", frame: "elysia", x: 45, y: 33, visited: false, faction: "vestan", img: "assets/district.png",
       notes: "Where the talks collapsed. Disposition inside the city is not confirmed: assume VSAF infantry and armour in both the industrial and central districts." },
-    { level: "THEATER", id: "industry", name: "INDUSTRIAL DISTRICT", kind: "DISTRICT", parent: "elysia", frame: "elysia", x: 26, y: 36, ly: -18, visited: false, faction: "vestan", img: "assets/industry.png",
+    { level: "THEATER", id: "industry", name: "INDUSTRIAL DISTRICT", kind: "DISTRICT", parent: "elysia", frame: "elysia", x: 26, y: 36, ly: -18, visited: true, faction: "vestan", img: "assets/industry.png",
       notes: "FOB Saber, the Amanta Motors factory in the industrial district, is the friendly rendezvous point." },
-    { level: "THEATER", id: "dock",     name: "FOB SABER",  kind: "FOB", parent: "industry", frame: "industry", x: 20, y: 49, ly: 30, visited: false, img: "assets/dock.png",
-      notes: "FOB SABER RENDEZVOUS: the Amanta Motors factory in the industrial district, inside the city and not outside a perimeter. No lance has walked it yet: the Rio Grande has it on the friendly list, and that is the whole of the confirmation. Landing alongside it is impossible: heavy air defense over the industrial district, so the lance walks in from the Kingfisher pad." },
+    { level: "THEATER", id: "dock",     name: "FOB SABER",  kind: "FOB", parent: "industry", frame: "industry", x: 20, y: 49, ly: 30, visited: true, img: "assets/dock.png",
+      notes: "FOB SABER RENDEZVOUS: the Amanta Motors factory in Nov Elysia's industrial district. The Worgs reached the friendly base before moving on to the jamming relays." },
     { level: "THEATER", id: "dropzone", name: "KINGFISHER PAD", kind: "ZONE", frame: "elysia", x: 25, y: 63, ly: 30, visited: false, img: "assets/dropzone.png",
       notes: "Dropship Kingfisher 2-2's pad, the ground this lance lands on before it walks in to FOB Saber." },
     { level: "THEATER", id: "rio",      name: "UNS RIO GRANDE", kind: "ORBITAL", parent: "elysia", frame: "elysia", x: 50, y: 8, visited: true, faction: "union", img: "assets/rio.png",
@@ -150,14 +150,14 @@ window.CAMPAIGN = {
         ["SITUATION", "Kingfisher 2-2 shot down. Ship destroyed, all crew KIA. VW-01 on the ground, off-course."],
         ["CONTACT", "VSAF mechs engage. Open hostilities."],
         ["RESULT", "9 VSAF mechs destroyed. No VW-01 losses."],
-        ["MOVEMENT", "VW-01 proceeds to FOB Saber."],
-        ["VIPS", "Unlocated. Not yet met up at FOB."],
+        ["MOVEMENT", "VW-01 has passed FOB Saber and is striking the jamming relays."],
+        ["VIPS", "Captain Farris and Ambassador Bannerjee remain missing."],
         ["CONDITION", "GREEN", "GREEN"],
         ["AMMO", "GREEN", "GREEN"]],
 
       summary: "Union-backed peace talks on Cressidium collapsed into open war. The Worgs deploy with the UNS Rio Grande to Nov Elysia, a city under Vestan siege.",
       mission: { title: "M1 · THE DROP", href: "solstice-rain.html" },
-      outcome: "Campaign starting. First drop: Nov Elysia.",
+      outcome: "VW-01 reached FOB Saber; jamming relays are the current objective.",
       /* The three named points of the plan, each an existing location in the operation's own frame.
       The intel console badges them and check-all asserts both that they resolve and that they sit
       in the same frame as the operation area. */
