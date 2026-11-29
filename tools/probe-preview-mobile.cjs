@@ -49,7 +49,7 @@ async function check(label, run) {
         assert.match(page.url(), /\/previews\/site-v2\/intel\.html#relations$/);
         await page.goBack();
         assert.match(page.url(), /\/previews\/site-v2\/intel\.html#map/);
-        assert.equal(await page.locator('#tl-map').getAttribute('aria-selected'), 'true');
+        assert.equal(await page.locator('#tl-map').getAttribute('aria-current'), 'location');
       });
       await visit('site-v2/');
       await visit('hangar-v2/?v=2&pilot=daemon');

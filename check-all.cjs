@@ -868,12 +868,13 @@ if (/\.holo-chips|data-mech-class/.test(page)) problems.push('intel.html: map st
       if (!fames.elysia.world.includes('cx="500.0" cy="240.0"')) problems.push('UI.holomap("elysia"): the Vestan zone is centred on elysia itself, so it must sit at the frame centre 500,240');
     }
     const keyOf = () => { try { return HOLO.holomap("elysia").key } catch { return "" } };
-    if (!keyOf().includes("PLANNED LEG")) problems.push("elysia's key must list PLANNED LEG while the operation's site is unvisited");
-    if (keyOf().includes("TRAVELLED")) problems.push("elysia's key claims TRAVELLED although no drawn leg ends at a visited site");
     const ely = D.locations.find(l => l.id === "elysia");
-    if (ely) { ely.visited = true;
+    if (ely) { const wasVisited = ely.visited; ely.visited = false;
+      if (!keyOf().includes("PLANNED LEG")) problems.push("elysia's key must list PLANNED LEG while the operation's site is unvisited");
+      if (keyOf().includes("TRAVELLED")) problems.push("elysia's key claims TRAVELLED although no drawn leg ends at a visited site");
+      ely.visited = true;
       if (!keyOf().includes("TRAVELLED")) problems.push("elysia's key must list TRAVELLED once a drawn leg ends at a visited site");
-      ely.visited = false; }
+      ely.visited = wasVisited; }
 
     /* A site inside a district is not in orbit; only moons, stations and orbitals orbit. */
     if (!HOLO.unitFile("dock").includes("WITHIN")) problems.push("FOB Saber's pane row must read WITHIN: its parent is a district");
@@ -1806,3 +1807,7 @@ console.log(`campaign.js/index.html ok: ${C.locations.length} locations, ${C.pil
 require("./tools/holomap-navigation.test.cjs");
 
 require("./tools/holomap-loading.test.cjs");
+require("./tools/intel-preview-check.cjs");
+require("./tools/preview-notch-check.cjs");
+require("./tools/star-preview-check.cjs");
+require("./tools/guide-accessibility.test.cjs");

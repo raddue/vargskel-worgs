@@ -7,7 +7,7 @@
     'previews/site-v2/campaign.html', 'previews/site-v2/pilots.html', 'previews/site-v2/mechbay.html',
     'previews/site-v2/pilot.html', 'previews/site-v2/mech.html', 'previews/site-v2/loadout.html',
     'previews/site-v2/solstice-rain.html', 'previews/site-v2/vargskel-brothers.html',
-    'previews/site-v2/hangar-site.css', 'previews/site-v2/home-roster.js', 'previews/site-v2/preview-links.js',
+    'previews/site-v2/hangar-site.css', 'previews/site-v2/intel-overview.css', 'previews/site-v2/star-view.js', 'previews/site-v2/home-roster.js', 'previews/site-v2/preview-links.js',
     'previews/site-v2/preview-cache.js', 'previews/site-v2/planet.webp', 'previews/hangar-v2/',
     'previews/hangar-v2/index.html', 'previews/hangar-v2/select.js', 'previews/hangar-v2/select.css',
     'previews/hangar-v2/select-records.js'
