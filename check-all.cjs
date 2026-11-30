@@ -1811,3 +1811,4 @@ require("./tools/intel-preview-check.cjs");
 require("./tools/preview-notch-check.cjs");
 require("./tools/star-preview-check.cjs");
 require("./tools/guide-accessibility.test.cjs");
+require("./tools/overview-roster.test.cjs");
