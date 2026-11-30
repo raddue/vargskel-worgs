@@ -93,3 +93,5 @@ body{background:var(--bg)}
 .pilot-front-card:focus-within .pilot-card-outline polygon{stroke:var(--cyan);stroke-width:2}
 
 .brandrow .nav a:first-child{color:var(--muted)}.brandrow .nav a[aria-current="page"]{color:var(--cyan)}
+.home-study .pilot-front-grid{gap:12px}.home-study .pilot-front-card{display:block;aspect-ratio:1.15;overflow:hidden;color:#fff}.pilot-front-card>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}.pilot-front-card::after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#050e17e8);pointer-events:none}.pilot-front-name{position:absolute;z-index:2;left:14px;bottom:12px;font-size:clamp(14px,1.6vw,22px);font-weight:600;letter-spacing:.02em}.home-study .pilot-front-card:focus-visible{outline:none}.pilot-front-card:focus-visible .pilot-card-outline polygon{stroke:#e8f9ff;stroke-width:3}
+@media(max-width:620px){.home-study .pilot-front-grid{gap:10px}.home-study .pilot-front-card{aspect-ratio:1.15}.pilot-front-name{left:10px;bottom:8px;font-size:14px}}
